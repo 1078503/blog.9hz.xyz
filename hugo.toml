@@ -2,6 +2,7 @@ baseURL = 'https://blog.9hz.xyz/'
 languageCode = 'zh-CN'
 title = '小白博客'
 theme = 'blog-9hz-xyz'
+paginate = 12
 
 uglyURLs = false
 
