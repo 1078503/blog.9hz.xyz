@@ -1,0 +1,17 @@
+<header class="site-header">
+    <div class="container">
+        <!-- 跑马灯边框框体 + 框内毛玻璃背景 -->
+        <div class="marquee-border-box">
+            <div class="marquee-glass-inner">
+                <h1 class="site-title"><a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a></h1>
+            </div>
+        </div>
+                <nav class="site-nav">
+            <a href="https://9hz.xyz" target="_blank" rel="noopener">9号站</a>
+            {{ range .Site.Menus.main }}
+                <a href="{{ .URL }}">{{ .Name }}</a>
+            {{ end }}
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="切换暗黑模式">🌙</button>
+        </nav>
+    </div>
+</header>

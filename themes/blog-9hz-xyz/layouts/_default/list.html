@@ -1,0 +1,21 @@
+{{ define "main" }}
+<section>
+    <ul class="posts-list">
+        {{ range .Site.RegularPages.ByDate.Reverse }}
+        <li class="post-item">
+            <a href="{{ .RelPermalink }}" class="post-link">
+                <div class="post-title-wrapper">
+                    <span class="post-title">{{ .Title }}</span>
+                    <span class="post-arrow">←</span>
+                </div>
+                <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
+            </a>
+        </li>
+        {{ else }}
+        <li class="post-item" style="padding: 16px; text-align: center; color: var(--text-muted);">
+            暂无文章
+        </li>
+        {{ end }}
+    </ul>
+</section>
+{{ end }}

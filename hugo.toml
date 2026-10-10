@@ -1,0 +1,22 @@
+baseURL = 'https://blog.9hz.xyz/'
+languageCode = 'zh-CN'
+title = '小白博客'
+theme = 'blog-9hz-xyz'
+
+uglyURLs = false
+
+[permalinks]
+  posts = '/:slug/'
+  pages = '/:slug/'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      hardWraps = true
+      unsafe = true
+
+[menus]
+  [[menus.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 1
