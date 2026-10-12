@@ -1,5 +1,6 @@
 baseURL = 'https://blog.9hz.xyz/'
-languageCode = 'zh-CN'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
 title = '小白博客'
 theme = 'blog-9hz-xyz'
 paginate = 12
