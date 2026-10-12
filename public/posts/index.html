@@ -1,7 +1,345 @@
-<!doctype html><html lang=zh-CN><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Posts - 小白博客</title><script>(function(){const e=localStorage.getItem("theme");(e==="dark"||!e&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.documentElement.setAttribute("data-theme","dark")})()</script><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel=stylesheet><link rel=stylesheet href=/css/style.css></head><body><header class=site-header><div class=container><a class="marquee-border-box site-title-link" href=https://blog.9hz.xyz/><div class=marquee-glass-inner><h1 class=site-title>小白博客</h1></div></a><nav class=site-nav><a href=https://9hz.xyz target=_blank rel=noopener>9号站</a>
-<a href=/about/>关于</a>
-<button id=theme-toggle class=theme-toggle-btn aria-label=切换暗黑模式>🌙</button></nav></div></header><main class="main-content container"><section><ul class=posts-list><li class=post-item><a href=/debian-kai-qi-bbr/ class=post-link><div class=post-title-wrapper><span class=post-title>Debian开启bbr</span>
-<span class=post-arrow>←</span></div><span class=post-date>2026-10-11</span></a></li><li class=post-item><a href=/debian-xiu-gai-ssh-duan-kou/ class=post-link><div class=post-title-wrapper><span class=post-title>Debian修改ssh端口</span>
-<span class=post-arrow>←</span></div><span class=post-date>2026-10-10</span></a></li><li class=post-item><a href=/tu-wen-ce-shi/ class=post-link><div class=post-title-wrapper><span class=post-title>图文测试</span>
-<span class=post-arrow>←</span></div><span class=post-date>2026-10-09</span></a></li><li class=post-item><a href=/about/ class=post-link><div class=post-title-wrapper><span class=post-title>关于</span>
-<span class=post-arrow>←</span></div><span class=post-date>2026-10-09</span></a></li></ul></section></main><footer class=site-footer role=contentinfo><div class=container><p>&copy; 2026 小白博客.</p></div></footer><script>const themeToggleBtn=document.getElementById("theme-toggle");function updateThemeIcon(){const e=document.documentElement.getAttribute("data-theme");themeToggleBtn&&(themeToggleBtn.textContent=e==="dark"?"☀️":"🌙")}updateThemeIcon(),themeToggleBtn&&themeToggleBtn.addEventListener("click",()=>{const t=document.documentElement.getAttribute("data-theme"),e=t==="dark"?"light":"dark";e==="dark"?document.documentElement.setAttribute("data-theme","dark"):document.documentElement.removeAttribute("data-theme"),localStorage.setItem("theme",e),updateThemeIcon()})</script><script>document.addEventListener("DOMContentLoaded",function(){const t=document.querySelector(".post-content");if(!t)return;function e(e){const t=document.createElement("div");t.className="video-container",e.parentNode.insertBefore(t,e),t.appendChild(e)}const n=t.querySelectorAll("a");n.forEach(t=>{const n=t.href;let s=n.match(/(?:youtube\.com\/(?:[^/]+\/.+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?/\s]{11})/);if(s&&s[1]){const a=s[1],o=document.createElement("iframe");o.src=`https://www.youtube-nocookie.com/embed/${a}`,o.title="YouTube video player",o.setAttribute("allow","accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"),o.setAttribute("allowfullscreen","true");const i=t.closest("p");i&&i.textContent.trim()===n.trim()?i.replaceWith(o):t.replaceWith(o),e(o);return}let o=n.match(/bilibili\.com\/video\/(BV[1-9A-Za-z]+)/)||n.match(/(BV[1-9A-Za-z]{10})/);if(o&&o[1]){const a=o[1],s=document.createElement("iframe");s.src=`//player.bilibili.com/player.html?bvid=${a}&page=1&high_quality=1&danmaku=1`,s.scrolling="no",s.border="0",s.frameBorder="no",s.setAttribute("allowfullscreen","true");const i=t.closest("p");i&&i.textContent.trim()===n.trim()?i.replaceWith(s):t.replaceWith(s),e(s);return}if(n.match(/\.(mp4|webm|ogg)(\?.*)?$/i)){const s=document.createElement("video");s.controls=!0,s.src=n;const o=t.closest("p");o&&o.textContent.trim()===n.trim()?o.replaceWith(s):t.replaceWith(s),e(s);return}})})</script><script>document.addEventListener("DOMContentLoaded",function(){const e=document.querySelectorAll(".post-content pre");e.forEach(e=>{let n=e.querySelector("code"),t="";if(n){let e=n.className.split(/\s+/);for(let n of e){if(n.startsWith("language-")){t=n.replace("language-","");break}if(n.startsWith("lang-")){t=n.replace("lang-","");break}}!t&&n.dataset.lang&&(t=n.dataset.lang)}if(!t){let n=e.className.split(/\s+/);for(let e of n)if(e.startsWith("language-")){t=e.replace("language-","");break}}if(t){const n=document.createElement("span");n.className="code-lang-label",n.textContent=t,e.appendChild(n)}})})</script><script>document.addEventListener("DOMContentLoaded",function(){const e=document.querySelectorAll(".post-content pre");e.forEach(e=>{const t=document.createElement("button");t.className="copy-code-btn",t.type="button",t.textContent="复制",t.addEventListener("click",()=>{const n=e.querySelector("code")||e,s=n.innerText;navigator.clipboard.writeText(s).then(()=>{t.textContent="已复制！",t.style.background="#48bb78",t.style.borderColor="#48bb78",t.style.color="#ffffff",setTimeout(()=>{t.textContent="复制",t.style.background="",t.style.borderColor="",t.style.color=""},2e3)}).catch(e=>{t.textContent="复制失败",setTimeout(()=>{t.textContent="复制"},2e3)})}),e.style.position="relative",e.appendChild(t)})})</script><script>document.addEventListener("DOMContentLoaded",function(){const e=document.querySelector(".post-content");if(!e)return;function n(e){let t=e.nodeValue;if(!t)return;t=t.replace(/([\u4e00-\u9fa5])([a-zA-Z])/g,"$1 $2"),t=t.replace(/([a-zA-Z])([\u4e00-\u9fa5])/g,"$1 $2"),t=t.replace(/([a-zA-Z])([0-9])/g,"$1 $2"),t=t.replace(/([0-9])([a-zA-Z])/g,"$1 $2"),t=t.replace(/ {2,}/g," "),e.nodeValue=t}function t(e){const s=["CODE","PRE","SCRIPT","STYLE","IFRAME","VIDEO","BUTTON"];if(s.includes(e.tagName))return;e.childNodes.forEach(e=>{e.nodeType===Node.TEXT_NODE?n(e):e.nodeType===Node.ELEMENT_NODE&&t(e)})}t(e)})</script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts - 小白博客</title>
+    
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+    <div class="container">
+        
+        <a class="marquee-border-box site-title-link" href="http://localhost:1313/">
+            <div class="marquee-glass-inner">
+                <h1 class="site-title">小白博客</h1>
+            </div>
+        </a>
+                <nav class="site-nav">
+            <a href="https://9hz.xyz" target="_blank" rel="noopener">9号站</a>
+            
+                <a href="/about/">关于</a>
+            
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="切换暗黑模式">🌙</button>
+        </nav>
+    </div>
+</header>
+
+
+    <main class="main-content container">
+        
+<section>
+    <ul class="posts-list">
+        
+        
+        <li class="post-item">
+            <a href="/debian-kai-qi-bbr/" class="post-link">
+                <div class="post-title-wrapper">
+                    <span class="post-title">Debian开启bbr</span>
+                    <span class="post-arrow">←</span>
+                </div>
+                <span class="post-date">2026-10-11</span>
+            </a>
+        </li>
+        
+        <li class="post-item">
+            <a href="/debian-xiu-gai-ssh-duan-kou/" class="post-link">
+                <div class="post-title-wrapper">
+                    <span class="post-title">Debian修改ssh端口</span>
+                    <span class="post-arrow">←</span>
+                </div>
+                <span class="post-date">2026-10-10</span>
+            </a>
+        </li>
+        
+        <li class="post-item">
+            <a href="/tu-wen-ce-shi/" class="post-link">
+                <div class="post-title-wrapper">
+                    <span class="post-title">图文测试</span>
+                    <span class="post-arrow">←</span>
+                </div>
+                <span class="post-date">2026-10-09</span>
+            </a>
+        </li>
+        
+        <li class="post-item">
+            <a href="/about/" class="post-link">
+                <div class="post-title-wrapper">
+                    <span class="post-title">关于</span>
+                    <span class="post-arrow">←</span>
+                </div>
+                <span class="post-date">2026-10-09</span>
+            </a>
+        </li>
+        
+    </ul>
+
+    
+    
+</section>
+
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <p>&copy; 2026 小白博客.</p>
+    </div>
+</footer>
+
+
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+
+        function updateThemeIcon() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (themeToggleBtn) {
+                themeToggleBtn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+
+        updateThemeIcon();
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const targetTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                if (targetTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                }
+                
+                localStorage.setItem('theme', targetTheme);
+                updateThemeIcon();
+            });
+        }
+    </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const contentArea = document.querySelector('.post-content');
+    if (!contentArea) return;
+
+    
+    function wrapVideo(iframeOrVideo) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'video-container';
+        iframeOrVideo.parentNode.insertBefore(wrapper, iframeOrVideo);
+        wrapper.appendChild(iframeOrVideo);
+    }
+
+    
+    
+    const links = contentArea.querySelectorAll('a');
+    links.forEach(link => {
+        const href = link.href;
+        
+        
+        let ytMatch = href.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+        if (ytMatch && ytMatch[1]) {
+            const videoId = ytMatch[1];
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+            iframe.title = "YouTube video player";
+            iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+            iframe.setAttribute('allowfullscreen', 'true');
+            
+            
+            const parentP = link.closest('p');
+            if (parentP && parentP.textContent.trim() === href.trim()) {
+                parentP.replaceWith(iframe);
+            } else {
+                link.replaceWith(iframe);
+            }
+            wrapVideo(iframe);
+            return;
+        }
+
+        
+        
+        let biliMatch = href.match(/bilibili\.com\/video\/(BV[1-9A-Za-z]+)/) || href.match(/(BV[1-9A-Za-z]{10})/);
+        if (biliMatch && biliMatch[1]) {
+            const bvid = biliMatch[1];
+            const iframe = document.createElement('iframe');
+            iframe.src = `//player.bilibili.com/player.html?bvid=${bvid}&page=1&high_quality=1&danmaku=1`;
+            iframe.scrolling = "no";
+            iframe.border = "0";
+            iframe.frameBorder = "no";
+            iframe.setAttribute('allowfullscreen', 'true');
+
+            const parentP = link.closest('p');
+            if (parentP && parentP.textContent.trim() === href.trim()) {
+                parentP.replaceWith(iframe);
+            } else {
+                link.replaceWith(iframe);
+            }
+            wrapVideo(iframe);
+            return;
+        }
+
+        
+        if (href.match(/\.(mp4|webm|ogg)(\?.*)?$/i)) {
+            const video = document.createElement('video');
+            video.controls = true;
+            video.src = href;
+            
+            const parentP = link.closest('p');
+            if (parentP && parentP.textContent.trim() === href.trim()) {
+                parentP.replaceWith(video);
+            } else {
+                link.replaceWith(video);
+            }
+            wrapVideo(video);
+            return;
+        }
+    });
+});
+</script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const preBlocks = document.querySelectorAll('.post-content pre');
+    
+    preBlocks.forEach((pre) => {
+        let code = pre.querySelector('code');
+        let lang = '';
+        if (code) {
+            let classes = code.className.split(/\s+/);
+            for (let cls of classes) {
+                if (cls.startsWith('language-')) {
+                    lang = cls.replace('language-', '');
+                    break;
+                } else if (cls.startsWith('lang-')) {
+                    lang = cls.replace('lang-', '');
+                    break;
+                }
+            }
+            if (!lang && code.dataset.lang) {
+                lang = code.dataset.lang;
+            }
+        }
+        if (!lang) {
+            let preClasses = pre.className.split(/\s+/);
+            for (let cls of preClasses) {
+                if (cls.startsWith('language-')) {
+                    lang = cls.replace('language-', '');
+                    break;
+                }
+            }
+        }
+
+        if (lang) {
+            const langLabel = document.createElement('span');
+            langLabel.className = 'code-lang-label';
+            langLabel.textContent = lang;
+            pre.appendChild(langLabel);
+        }
+    });
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const preBlocks = document.querySelectorAll('.post-content pre');
+    
+    preBlocks.forEach((pre) => {
+        
+        const button = document.createElement('button');
+        button.className = 'copy-code-btn';
+        button.type = 'button';
+        button.textContent = '复制';
+        
+        button.addEventListener('click', () => {
+            const code = pre.querySelector('code') || pre;
+            const text = code.innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                button.textContent = '已复制！';
+                button.style.background = '#48bb78';
+                button.style.borderColor = '#48bb78';
+                button.style.color = '#ffffff';
+                
+                setTimeout(() => {
+                    button.textContent = '复制';
+                    button.style.background = '';
+                    button.style.borderColor = '';
+                    button.style.color = '';
+                }, 2000);
+            }).catch(err => {
+                button.textContent = '复制失败';
+                setTimeout(() => {
+                    button.textContent = '复制';
+                }, 2000);
+            });
+        });
+        
+        pre.style.position = 'relative';
+        pre.appendChild(button);
+    });
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const contentArea = document.querySelector('.post-content');
+    if (!contentArea) return;
+
+    
+    
+    function autoSpaceTextNode(node) {
+        let text = node.nodeValue;
+        if (!text) return;
+
+        
+        text = text.replace(/([\u4e00-\u9fa5])([a-zA-Z])/g, '$1 $2');
+        text = text.replace(/([a-zA-Z])([\u4e00-\u9fa5])/g, '$1 $2');
+
+        
+        text = text.replace(/([a-zA-Z])([0-9])/g, '$1 $2');
+        text = text.replace(/([0-9])([a-zA-Z])/g, '$1 $2');
+        
+        
+        text = text.replace(/ {2,}/g, ' ');
+
+        node.nodeValue = text;
+    }
+
+    function walkTextNodes(element) {
+        const ignoredTags = ['CODE', 'PRE', 'SCRIPT', 'STYLE', 'IFRAME', 'VIDEO', 'BUTTON'];
+        if (ignoredTags.includes(element.tagName)) return;
+
+        element.childNodes.forEach(child => {
+            if (child.nodeType === Node.TEXT_NODE) {
+                autoSpaceTextNode(child);
+            } else if (child.nodeType === Node.ELEMENT_NODE) {
+                walkTextNodes(child);
+            }
+        });
+    }
+
+    walkTextNodes(contentArea);
+});
+</script>
+
+</body>
+</html>

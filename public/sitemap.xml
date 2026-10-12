@@ -1,1 +1,27 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>https://blog.9hz.xyz/debian-kai-qi-bbr/</loc><lastmod>2026-10-11T01:20:35+08:00</lastmod></url><url><loc>https://blog.9hz.xyz/posts/</loc><lastmod>2026-10-11T01:20:35+08:00</lastmod></url><url><loc>https://blog.9hz.xyz/</loc><lastmod>2026-10-11T01:20:35+08:00</lastmod></url><url><loc>https://blog.9hz.xyz/debian-xiu-gai-ssh-duan-kou/</loc><lastmod>2026-10-10T22:40:42+08:00</lastmod></url><url><loc>https://blog.9hz.xyz/about/</loc><lastmod>2026-10-09T00:00:00+00:00</lastmod></url><url><loc>https://blog.9hz.xyz/tu-wen-ce-shi/</loc><lastmod>2026-10-09T00:00:00+00:00</lastmod></url><url><loc>https://blog.9hz.xyz/categories/</loc></url><url><loc>https://blog.9hz.xyz/tags/</loc></url></urlset>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>http://localhost:1313/debian-kai-qi-bbr/</loc>
+    <lastmod>2026-10-11T01:20:35+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/</loc>
+    <lastmod>2026-10-11T01:20:35+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/</loc>
+    <lastmod>2026-10-11T01:20:35+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/debian-xiu-gai-ssh-duan-kou/</loc>
+    <lastmod>2026-10-10T22:40:42+08:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/about/</loc>
+    <lastmod>2026-10-09T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tu-wen-ce-shi/</loc>
+    <lastmod>2026-10-09T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/categories/</loc>
+  </url><url>
+    <loc>http://localhost:1313/tags/</loc>
+  </url>
+</urlset>
