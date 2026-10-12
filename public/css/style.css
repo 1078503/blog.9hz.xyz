@@ -101,8 +101,12 @@ body {
     isolation: isolate; /* 强制独立渲染层，防止透色 */
 }
 
-.site-title-link {
-    color: inherit;
+.site-title-link,
+.site-title-link:visited,
+.site-title-link:hover,
+.site-title-link:focus,
+.site-title-link:active {
+    color: #000000;
     text-decoration: none;
 }
 
@@ -157,11 +161,6 @@ body {
     color: #000000 !important;
     font-family: "Microsoft YaHei", "微软雅黑", "Microsoft YaHei UI", "PingFang SC", sans-serif !important;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    transition: opacity 0.3s ease;
-}
-
-.site-title-link:hover .site-title {
-    opacity: 0.75;
 }
 
 .site-nav {
