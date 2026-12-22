@@ -1,17 +1,19 @@
 <header class="site-header">
     <div class="container">
-        <!-- 跑马灯边框框体 + 框内毛玻璃背景 -->
-        <a class="marquee-border-box site-title-link" href="{{ .Site.BaseURL }}">
-            <div class="marquee-glass-inner">
-                <h1 class="site-title">{{ .Site.Title }}</h1>
-            </div>
+        <!-- 站点标题 -->
+        <a class="site-title-link" href="{{ .Site.Home.RelPermalink }}">
+            <img class="site-title-icon" src="{{ "favicon.ico" | relURL }}" alt="" width="16" height="16" decoding="async" aria-hidden="true">
+            <h1 class="site-title">{{ .Site.Title }}</h1>
         </a>
-                <nav class="site-nav">
+        <nav class="site-nav" aria-label="主导航">
             <a href="https://9hz.xyz" target="_blank" rel="noopener">9号站</a>
             {{ range .Site.Menus.main }}
                 <a href="{{ .URL }}">{{ .Name }}</a>
             {{ end }}
-            <button id="theme-toggle" class="theme-toggle-btn" aria-label="切换暗黑模式">🌙</button>
+            <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="切换浅色/深色模式" title="切换浅色/深色模式">
+                <svg class="icon icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
         </nav>
     </div>
 </header>

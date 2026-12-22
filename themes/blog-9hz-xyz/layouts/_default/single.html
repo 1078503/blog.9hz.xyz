@@ -1,11 +1,24 @@
 {{ define "main" }}
-<article class="post-detail">
-    <header class="post-header">
-        <h1 class="post-detail-title">{{ .Title }}</h1>
-        <div class="post-detail-date">发布于 {{ .Date.Format "2006-01-02" }}</div>
-    </header>
-    <div class="post-content">
-        {{ .Content }}
-    </div>
-</article>
+{{- $toc := printf "%s" .TableOfContents -}}
+{{- $hasToc := and (ne .Section "") (in $toc "<li") -}}
+<div class="post-layout">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-detail-title">{{ .Title }}</h1>
+            <div class="post-detail-date">发布于 {{ .Date.Format "2006-01-02" }}</div>
+        </header>
+        <div class="post-content">
+            {{ .Content }}
+        </div>
+    </article>
+    {{- if $hasToc }}
+    <aside class="post-toc" aria-label="文章目录">
+        <div class="post-toc-inner">
+            <div class="post-toc-title">目录</div>
+            {{ .TableOfContents }}
+        </div>
+    </aside>
+    {{- end }}
+</div>
 {{ end }}
+

@@ -1,41 +1,5 @@
 {{ define "main" }}
 <section>
-    <ul class="posts-list">
-        {{ $paginator := .Paginate .Site.RegularPages.ByDate.Reverse }}
-        {{ range $paginator.Pages }}
-        <li class="post-item">
-            <a href="{{ .RelPermalink }}" class="post-link">
-                <div class="post-title-wrapper">
-                    <span class="post-title">{{ .Title }}</span>
-                    <span class="post-arrow">←</span>
-                </div>
-                <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
-            </a>
-        </li>
-        {{ else }}
-        <li class="post-item" style="padding: 16px; text-align: center; color: var(--text-muted);">
-            暂无文章
-        </li>
-        {{ end }}
-    </ul>
-
-    <!-- 分页导航栏 -->
-    {{ if gt $paginator.TotalPages 1 }}
-    <nav class="pagination">
-        {{ if $paginator.HasPrev }}
-            <a class="pagination-btn prev" href="{{ $paginator.Prev.URL }}">← 上一页</a>
-        {{ else }}
-            <span class="pagination-btn prev disabled">← 上一页</span>
-        {{ end }}
-
-        <span class="page-info">第 {{ $paginator.PageNumber }} 页 / 共 {{ $paginator.TotalPages }} 页</span>
-
-        {{ if $paginator.HasNext }}
-            <a class="pagination-btn next" href="{{ $paginator.Next.URL }}">下一页 →</a>
-        {{ else }}
-            <span class="pagination-btn next disabled">下一页 →</span>
-        {{ end }}
-    </nav>
-    {{ end }}
+    {{ partial "post-list.html" . }}
 </section>
 {{ end }}
