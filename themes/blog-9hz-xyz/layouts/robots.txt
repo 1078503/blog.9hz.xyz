@@ -1,0 +1,9 @@
+{{- $baseURL := site.Params.canonicalBaseURL | default site.BaseURL | strings.TrimSuffix "/" }}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+User-agent: *
+{{- range $posts }}
+Allow: {{ .RelPermalink }}
+{{- end }}
+Disallow: /
+
+Sitemap: {{ printf "%s/sitemap.xml" $baseURL }}

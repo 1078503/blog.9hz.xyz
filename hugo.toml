@@ -3,6 +3,11 @@ locale = 'zh-CN'
 defaultContentLanguage = 'zh-cn'
 title = '小白博客'
 theme = 'blog-9hz-xyz'
+enableRobotsTXT = true
+
+[params]
+  canonicalBaseURL = 'https://blog.9hz.xyz/'
+
 [pagination]
   pagerSize = 19
 
@@ -23,3 +28,9 @@ theme = 'blog-9hz-xyz'
     name = "关于"
     url = "/about/"
     weight = 1
+
+[outputs]
+  home = ['HTML', 'RSS']
+  section = ['HTML']
+  taxonomy = ['HTML']
+  term = ['HTML']

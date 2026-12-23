@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /3.html
+Allow: /2.html
+Allow: /1.html
+Disallow: /
+
+Sitemap: https://blog.9hz.xyz/sitemap.xml

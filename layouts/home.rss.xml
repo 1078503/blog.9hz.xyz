@@ -1,0 +1,27 @@
+{{- `<?xml version="1.0" encoding="utf-8" standalone="yes"?>` | safeHTML }}
+{{- $baseURL := site.Params.canonicalBaseURL | default site.BaseURL | strings.TrimSuffix "/" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.Title | transform.XMLEscape | safeHTML }}</title>
+    <link>{{ printf "%s/" $baseURL | transform.XMLEscape | safeHTML }}</link>
+    <description>{{ printf "Recent content on %s" site.Title | transform.XMLEscape | safeHTML }}</description>
+    <generator>Hugo</generator>
+    <language>{{ site.Language.Locale }}</language>
+    {{- with $posts }}
+    {{- with index . 0 }}
+    <lastBuildDate>{{ .Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{- end }}
+    {{- end }}
+    <atom:link href="{{ printf "%s/index.xml" $baseURL }}" rel="self" type="application/rss+xml" />
+    {{- range $posts }}
+    <item>
+      <title>{{ .Title | transform.XMLEscape | safeHTML }}</title>
+      <link>{{ printf "%s%s" $baseURL .RelPermalink | transform.XMLEscape | safeHTML }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <guid>{{ printf "%s%s" $baseURL .RelPermalink | transform.XMLEscape | safeHTML }}</guid>
+      <description>{{ .Content | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>
