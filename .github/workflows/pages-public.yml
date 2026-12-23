@@ -1,0 +1,37 @@
+name: Deploy public to GitHub Pages
+
+on:
+  push:
+    branches: ["main"] # 如默认分支是 master，改为 master
+    paths:
+      - "public/**"
+      - ".github/workflows/pages-public.yml"
+  workflow_dispatch: # 允许在 Actions 页面手动点一下触发
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload public artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
