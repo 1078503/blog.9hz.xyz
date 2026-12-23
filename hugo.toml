@@ -6,8 +6,8 @@ theme = 'blog-9hz-xyz'
 [pagination]
   pagerSize = 19
 
-uglyURLs = false
-
+[uglyURLs]
+  posts = true
 [permalinks]
   posts = '/:slug/'
   pages = '/:slug/'
