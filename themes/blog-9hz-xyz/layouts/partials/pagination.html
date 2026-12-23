@@ -1,0 +1,11 @@
+{{ if gt .TotalPages 1 }}
+{{ $urls := slice }}
+{{ range .Pagers }}{{ $urls = $urls | append .URL }}{{ end }}
+<nav class="pagination" aria-label="&#25991;&#31456;&#20998;&#39029;">
+    {{ with .Prev }}<a class="pagination-btn" rel="prev" href="{{ .URL }}">&#8592; &#19978;&#19968;&#39029;</a>{{ else }}<span class="pagination-btn disabled">&#8592; &#19978;&#19968;&#39029;</span>{{ end }}
+    <form class="page-info page-jump" data-pager-list="{{ $urls | jsonify }}">
+        <span>&#31532;</span><input class="page-jump-input" type="number" min="1" max="{{ .TotalPages }}" value="{{ .PageNumber }}" inputmode="numeric" aria-label="&#39029;&#30721;" required disabled><span>&#39029; / &#20849; {{ .TotalPages }} &#39029;</span>
+    </form>
+    {{ with .Next }}<a class="pagination-btn" rel="next" href="{{ .URL }}">&#19979;&#19968;&#39029; &#8594;</a>{{ else }}<span class="pagination-btn disabled">&#19979;&#19968;&#39029; &#8594;</span>{{ end }}
+</nav>
+{{ end }}

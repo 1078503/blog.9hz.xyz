@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-	<meta name="generator" content="Hugo 0.167.0"><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+	<meta name="generator" content="Hugo 0.167.0">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
@@ -10,42 +10,18 @@
     <title>小白博客</title>
     <script>
         (function () {
-            var theme = 'light';
-            try {
-                var saved = localStorage.getItem('theme');
-                if (saved === 'dark' || saved === 'light') {
-                    theme = saved;
-                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    theme = 'dark';
-                }
-            } catch (e) {}
+            var theme;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (theme !== 'dark' && theme !== 'light') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link id="font-stylesheet" rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400..700&amp;display=swap">
-    <script>
-        (function () {
-            var link = document.getElementById('font-stylesheet');
-            if (!link) return;
-            link.addEventListener('error', function () {
-                if (link.getAttribute('data-fallback')) return;
-                link.setAttribute('data-fallback', '1');
-                var alt = document.createElement('link');
-                alt.rel = 'stylesheet';
-                alt.href = link.href.replace('fonts.googleapis.com', 'fonts.googleapis.cn');
-                document.head.appendChild(alt);
-            });
-        })();
-    </script>
-
     <link rel="stylesheet" href="/css/style.css">
     <script src="/js/main.js" defer></script>
 </head>
 <body>
-
     <header class="site-header">
     <div class="container">
         
@@ -66,50 +42,48 @@
     </div>
 </header>
 
-
     <main class="main-content container">
         
-<section>
-    <ul class="posts-list">
+
+
     
+
+
+<ul class="posts-list">
     
     <li class="post-item">
         <a href="/debian-kai-qi-bbr/" class="post-link">
-            <div class="post-title-wrapper">
+            <span class="post-title-wrapper">
                 <span class="post-title">Debian开启bbr</span>
-                <span class="post-arrow">←</span>
-            </div>
-            <span class="post-date">2026-10-11</span>
+                <span class="post-arrow" aria-hidden="true">←</span>
+            </span>
+            
+            <time class="post-date" datetime="2026-10-11">2026-10-11</time>
+            
         </a>
     </li>
     
     <li class="post-item">
         <a href="/debian-xiu-gai-ssh-duan-kou/" class="post-link">
-            <div class="post-title-wrapper">
+            <span class="post-title-wrapper">
                 <span class="post-title">Debian修改ssh端口</span>
-                <span class="post-arrow">←</span>
-            </div>
-            <span class="post-date">2026-10-10</span>
+                <span class="post-arrow" aria-hidden="true">←</span>
+            </span>
+            
+            <time class="post-date" datetime="2026-10-10">2026-10-10</time>
+            
         </a>
     </li>
     
     <li class="post-item">
         <a href="/tu-wen-ce-shi/" class="post-link">
-            <div class="post-title-wrapper">
+            <span class="post-title-wrapper">
                 <span class="post-title">图文测试</span>
-                <span class="post-arrow">←</span>
-            </div>
-            <span class="post-date">2026-10-09</span>
-        </a>
-    </li>
-    
-    <li class="post-item">
-        <a href="/about/" class="post-link">
-            <div class="post-title-wrapper">
-                <span class="post-title">关于</span>
-                <span class="post-arrow">←</span>
-            </div>
-            <span class="post-date">2026-10-09</span>
+                <span class="post-arrow" aria-hidden="true">←</span>
+            </span>
+            
+            <time class="post-date" datetime="2026-10-09">2026-10-09</time>
+            
         </a>
     </li>
     
@@ -117,16 +91,13 @@
 
 
 
-</section>
 
     </main>
-
     <footer class="site-footer" role="contentinfo">
     <div class="container">
         <p>&copy; 2026 小白博客.</p>
     </div>
 </footer>
-
 
 </body>
 </html>

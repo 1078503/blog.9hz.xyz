@@ -1,5 +1,9 @@
 {{ define "main" }}
-<section>
-    {{ partial "post-list.html" . }}
-</section>
+{{ $pages := .Pages }}
+{{ if .IsHome }}
+    {{ $pages = where site.RegularPages "Section" "posts" }}
+{{ end }}
+{{ $paginator := .Paginate $pages.ByDate.Reverse }}
+{{ partial "post-list.html" $paginator.Pages }}
+{{ partial "pagination.html" $paginator }}
 {{ end }}

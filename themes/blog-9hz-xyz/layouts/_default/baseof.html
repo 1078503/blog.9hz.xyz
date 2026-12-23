@@ -8,55 +8,25 @@
     <meta name="theme-color" content="#0e131a" media="(prefers-color-scheme: dark)">
     <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
 
-    {{- /* 提前写入主题，避免首屏闪烁 */}}
+    {{- /* 在加载样式前应用主题，避免首屏闪烁 */}}
     <script>
         (function () {
-            var theme = 'light';
-            try {
-                var saved = localStorage.getItem('theme');
-                if (saved === 'dark' || saved === 'light') {
-                    theme = saved;
-                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    theme = 'dark';
-                }
-            } catch (e) {}
+            var theme;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (theme !== 'dark' && theme !== 'light') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-
-    {{- /* 首选在线字体：默认 Google Fonts，可在站点参数 params.fontHost 中替换为镜像域名 */}}
-    {{- $fontHost := .Site.Params.fontHost | default "fonts.googleapis.com" }}
-    <link rel="preconnect" href="https://{{ $fontHost }}">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link id="font-stylesheet" rel="stylesheet"
-          href="https://{{ $fontHost }}/css2?family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400..700&amp;display=swap">
-    <script>
-        (function () {
-            var link = document.getElementById('font-stylesheet');
-            if (!link) return;
-            link.addEventListener('error', function () {
-                if (link.getAttribute('data-fallback')) return;
-                link.setAttribute('data-fallback', '1');
-                var alt = document.createElement('link');
-                alt.rel = 'stylesheet';
-                alt.href = link.href.replace('fonts.googleapis.com', 'fonts.googleapis.cn');
-                document.head.appendChild(alt);
-            });
-        })();
-    </script>
-
     <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
     <script src="{{ "js/main.js" | relURL }}" defer></script>
 </head>
 <body>
-
     {{ partial "header.html" . }}
-
     <main class="main-content container">
         {{ block "main" . }}{{ end }}
     </main>
-
     {{ partial "footer.html" . }}
-
 </body>
 </html>

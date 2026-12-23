@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $toc := printf "%s" .TableOfContents -}}
+{{- $toc := .TableOfContents -}}
 {{- $hasToc := and (ne .Section "") (in $toc "<li") -}}
 <div class="post-layout">
     <article class="post-detail">
@@ -15,7 +15,7 @@
     <aside class="post-toc" aria-label="文章目录">
         <div class="post-toc-inner">
             <div class="post-toc-title">目录</div>
-            {{ .TableOfContents }}
+            {{ $toc }}
         </div>
     </aside>
     {{- end }}

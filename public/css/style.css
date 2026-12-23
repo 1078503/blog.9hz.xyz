@@ -35,9 +35,9 @@
         radial-gradient(at 92% 100%, rgba(124, 92, 255, 0.1) 0px, transparent 52%);
     --site-title-text: #000000;
 
-    /* 字体：Inter + 思源黑体（Noto Sans SC）作为在线字体，回退系统字体 */
-    --font-sans: "Inter", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
-    --font-mono: "JetBrains Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+    /* 系统字体 */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
     /* 尺寸 */
     --max-width: 720px;
@@ -130,7 +130,7 @@ body {
     flex-direction: column;
     min-height: 100vh;
     font-family: var(--font-sans);
-    font-size: 0.95rem;
+    font-size: 15px;
     line-height: 1.65;
     color: var(--text-color);
     background-color: var(--bg-color);
@@ -333,8 +333,8 @@ button:focus-visible {
 }
 
 .post-title {
-    font-size: 0.92rem;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 400;
     line-height: 1.45;
     letter-spacing: 0.01em;
     transition: color 0.2s ease;
@@ -346,7 +346,7 @@ button:focus-visible {
     line-height: 1;
     color: var(--primary-color);
     opacity: 0;
-    transform: translateX(-3px);
+    transform: translateX(3px);
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -361,7 +361,7 @@ button:focus-visible {
 
 .post-date {
     flex-shrink: 0;
-    font-size: 0.78rem;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
     color: var(--text-muted);
     white-space: nowrap;
@@ -415,7 +415,7 @@ button:focus-visible {
 }
 
 .post-detail-date {
-    font-size: 0.8rem;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
     color: var(--text-muted);
 }
@@ -829,7 +829,7 @@ button:focus-visible {
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.pagination-btn:hover:not(.disabled) {
+.pagination-btn[href]:hover {
     background-color: var(--primary-soft);
     border-color: var(--primary-color);
 }
@@ -846,6 +846,43 @@ button:focus-visible {
     color: var(--text-muted);
 }
 
+.page-info.page-jump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.page-jump-input {
+    width: 5ch;
+    padding: 2px 3px;
+    font: inherit;
+    color: var(--text-color);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    text-align: center;
+    appearance: textfield;
+}
+
+.page-jump-input::-webkit-inner-spin-button,
+.page-jump-input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.page-jump-input:hover,
+.page-jump-input:focus {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+.page-jump-input:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
+}
 /* --------------------------------------------------------------------------
    8. 流媒体视频播放器容器
    -------------------------------------------------------------------------- */
@@ -957,7 +994,7 @@ button:focus-visible {
     }
 
     .post-content {
-        font-size: 0.92rem;
+        font-size: 15px;
         line-height: 1.72;
     }
 
@@ -1045,7 +1082,3 @@ button:focus-visible {
         color: inherit;
     }
 }
-
-
-
-

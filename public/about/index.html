@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
@@ -9,42 +9,18 @@
     <title>关于 - 小白博客</title>
     <script>
         (function () {
-            var theme = 'light';
-            try {
-                var saved = localStorage.getItem('theme');
-                if (saved === 'dark' || saved === 'light') {
-                    theme = saved;
-                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    theme = 'dark';
-                }
-            } catch (e) {}
+            var theme;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (theme !== 'dark' && theme !== 'light') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link id="font-stylesheet" rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400..700&amp;display=swap">
-    <script>
-        (function () {
-            var link = document.getElementById('font-stylesheet');
-            if (!link) return;
-            link.addEventListener('error', function () {
-                if (link.getAttribute('data-fallback')) return;
-                link.setAttribute('data-fallback', '1');
-                var alt = document.createElement('link');
-                alt.rel = 'stylesheet';
-                alt.href = link.href.replace('fonts.googleapis.com', 'fonts.googleapis.cn');
-                document.head.appendChild(alt);
-            });
-        })();
-    </script>
-
     <link rel="stylesheet" href="/css/style.css">
     <script src="/js/main.js" defer></script>
 </head>
 <body>
-
     <header class="site-header">
     <div class="container">
         
@@ -64,7 +40,6 @@
         </nav>
     </div>
 </header>
-
 
     <main class="main-content container">
         <div class="post-layout">
@@ -88,13 +63,11 @@ A:静态博客保持简单更实用，动态调用评论会更复杂。不只是
 </div>
 
     </main>
-
     <footer class="site-footer" role="contentinfo">
     <div class="container">
         <p>&copy; 2026 小白博客.</p>
     </div>
 </footer>
-
 
 </body>
 </html>

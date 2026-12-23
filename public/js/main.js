@@ -439,10 +439,47 @@
         });
     }
 
-    /* ------------------------------------------------------------------
-     * 初始化
-     * ------------------------------------------------------------------ */
+    /* 使用 Hugo 生成的分页链接，兼容站点路径和分页路径设置。 */
+    function initPaginationControls() {
+        var forms = document.querySelectorAll('.page-jump[data-pager-list]');
+        if (!forms.length) return;
+        forms.forEach(function (form) {
+            var input = form.querySelector('.page-jump-input');
+            var urls;
+            try { urls = JSON.parse(form.dataset.pagerList); } catch (e) { return; }
+            if (!input || !Array.isArray(urls) || !urls.length) return;
+            input.disabled = false;
+            input.addEventListener('focus', function () {
+                input.value = '';
+                input.setCustomValidity('');
+            });
+            function navigate() {
+                var page = Number(input.value);
+                if (!Number.isInteger(page) || page < 1 || page > urls.length) {
+                    input.setCustomValidity('请输入 1 到 ' + urls.length + ' 之间的页码');
+                    input.reportValidity();
+                    return;
+                }
+                input.setCustomValidity('');
+                window.location.assign(urls[page - 1]);
+            }
+            input.addEventListener('input', function () { input.setCustomValidity(''); });
+            form.addEventListener('submit', function (event) { event.preventDefault(); navigate(); });
+        });
+        document.addEventListener('keydown', function (event) {
+            var active = document.activeElement;
+            if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || (active.tagName === 'BUTTON' && active.id !== 'theme-toggle') || active.isContentEditable)) return;
+            if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            var link = document.querySelector(event.key === 'ArrowLeft' ? '.pagination [rel="prev"]' : '.pagination [rel="next"]');
+            if (!link) return;
+            event.preventDefault();
+            window.location.assign(link.href);
+        });
+    }
+
     function init() {
+        initPaginationControls();
         initThemeToggle();
         initMediaFallback();
         initMediaEmbeds();
@@ -458,5 +495,3 @@
         init();
     }
 })();
-
-
